@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Sentiment Hub | Professional Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-group">
+                <h1>AI Sentiment Hub</h1>
+                <p>Advanced bulk sentiment analysis for CSV data</p>
+            </div>
+            <div id="headerStats" style="display:none">
+                <span class="label-pill pill-pos" id="overallPulse">Healthy Sentiment</span>
+            </div>
+        </header>
+
+        <!-- Stats Overview -->
+        <div class="stats-grid" id="statsGrid" style="display:none">
+            <div class="card stats-card">
+                <span class="stats-label">Total Analyzed</span>
+                <span class="stats-value" id="statTotal">0</span>
+            </div>
+            <div class="card stats-card">
+                <span class="stats-label">Positive Sentiment</span>
+                <span class="stats-value value-pos" id="statPos">0%</span>
+            </div>
+            <div class="card stats-card">
+                <span class="stats-label">Negative Sentiment</span>
+                <span class="stats-value value-neg" id="statNeg">0%</span>
+            </div>
+        </div>
+
+        <!-- Upload Interface -->
+        <div class="card upload-card" id="uploadCard">
+            <div class="upload-area" id="dropZone" onclick="document.getElementById('csvFile').click()">
+                <svg class="upload-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                    style="width:48px;height:48px;margin-bottom:1rem;color:var(--text-muted)">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12">
+                    </path>
+                </svg>
+                <h3 style="margin: 0 0 0.5rem 0">Drop your CSV here</h3>
+                <p style="margin: 0; color: var(--text-muted)">or click to browse from computer</p>
+                <input type="file" id="csvFile" style="display:none" accept=".csv">
+                <button class="btn" id="analyzeBtn" onclick="uploadFile(); event.stopPropagation()">Analyze
+                    Insights</button>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading-overlay" id="loading">
+            <div class="spinner"></div>
+            <p>Processing AI Intelligence...</p>
+        </div>
+
+        <!-- Results Display -->
+        <div id="resultsArea" class="results-container">
+            <div class="card chart-container">
+                <h3 style="margin: 0 0 1.5rem 0; font-size: 1.1rem">Sentiment Distribution</h3>
+                <canvas id="distributionChart"></canvas>
+            </div>
+
+            <div class="card chart-container">
+                <h3 style="margin: 0 0 1.5rem 0; font-size: 1.1rem">Volume Analysis</h3>
+                <canvas id="volumeChart"></canvas>
+            </div>
+
+            <div class="card" style="grid-column: 1 / -1">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem">
+                    <h3 style="margin: 0; font-size: 1.1rem">Detailed Report</h3>
+                    <a id="downloadBtn" class="btn" style="margin: 0; text-decoration: none">Export CSV</a>
+                </div>
+                <div class="table-wrapper">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Original Text</th>
+                                <th>Assessment</th>
+                                <th>Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AI Sentiment Hub MVP. Powered by Transformers & Flask.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+
+</html>
